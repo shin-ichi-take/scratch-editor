@@ -32,6 +32,9 @@ const webConfig = baseConfig.clone()
                 type: 'umd2'
             },
             path: path.resolve(__dirname, 'dist', 'web'),
+            // Resolve the fetch worker chunk relative to the script that loaded this bundle, so the editor
+            // also works when it is hosted under a sub-path (e.g. `/gui/`) instead of the site root.
+            publicPath: 'auto',
             clean: false
         }
     });

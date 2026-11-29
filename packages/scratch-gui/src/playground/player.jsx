@@ -53,4 +53,8 @@ const appTarget = document.createElement('div');
 document.body.appendChild(appTarget);
 
 const root = ReactDomClient.createRoot(appTarget);
-root.render(<WrappedPlayer isPlayerOnly />);
+// Start in full screen so the stage fills the window on Chromebooks and iPads.
+root.render(<WrappedPlayer
+    isFullScreen
+    isPlayerOnly
+/>);

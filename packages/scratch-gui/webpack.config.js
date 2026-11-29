@@ -250,4 +250,23 @@ case 'dist-standalone': config = distStandaloneConfig.get(); break;
 default: config = buildConfig.get(); break;
 }
 
-module.exports = buildDist ? config : buildConfig.get();
+// `PLAYGROUND_ENTRIES=gui,player` builds only those playground pages (the school portal uses just the
+// editor and the player), which cuts the build time substantially.
+const limitPlaygroundEntries = playgroundConfig => {
+    if (!process.env.PLAYGROUND_ENTRIES) return playgroundConfig;
+    const wanted = process.env.PLAYGROUND_ENTRIES.split(',').map(s => s.trim());
+    const unknown = wanted.filter(name => !(name in playgroundConfig.entry));
+    if (unknown.length) {
+        throw new Error(`PLAYGROUND_ENTRIES: unknown entries ${unknown.join(', ')}`);
+    }
+    playgroundConfig.entry = Object.fromEntries(
+        Object.entries(playgroundConfig.entry).filter(([name]) => wanted.includes(name))
+    );
+    playgroundConfig.plugins = playgroundConfig.plugins.filter(plugin => !(
+        plugin instanceof HtmlWebpackPlugin && !plugin.userOptions.chunks.some(c => wanted.includes(c))
+    ));
+    return playgroundConfig;
+};
+
+const finalConfig = buildDist ? config : buildConfig.get();
+module.exports = finalConfig.entry.gui ? limitPlaygroundEntries(finalConfig) : finalConfig;

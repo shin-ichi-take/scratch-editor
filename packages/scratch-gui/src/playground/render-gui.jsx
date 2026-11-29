@@ -12,6 +12,19 @@ import {PLATFORM} from '../lib/platform.js';
 // Resolved relative to this page so the portal also works when hosted under a sub-path.
 const projectHost = new URL('../p/kadai', window.location.href).href;
 
+// School portal branding and navigation. These files belong to the portal, so the site name/logo
+// can change without rebuilding the editor.
+const portalLogo = new URL('../site/logo.svg', window.location.href).href;
+
+const onClickLogo = () => {
+    window.location = new URL('../', window.location.href).href;
+};
+
+// The About page lists the licenses and links to this modified editor's source code (AGPL-3.0).
+const onClickAbout = () => {
+    window.open(new URL('../about/', window.location.href).href, '_blank');
+};
+
 const handleTelemetryModalCancel = () => {
     log('User canceled telemetry modal');
 };
@@ -80,7 +93,10 @@ export default appTarget => {
                 canEditTitle
                 backpackHost={backpackHost}
                 canSave={false}
+                logo={portalLogo}
                 projectHost={projectHost}
+                onClickAbout={onClickAbout}
+                onClickLogo={onClickLogo}
             />
     );
 };
