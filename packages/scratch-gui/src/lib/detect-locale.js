@@ -12,18 +12,10 @@ import queryString from 'query-string';
  * @returns {string} the preferred locale
  */
 const detectLocale = supportedLocales => {
-    let locale = 'en'; // default
-    let browserLocale = window.navigator.userLanguage || window.navigator.language;
-    browserLocale = browserLocale.toLowerCase();
-    // try to set locale from browserLocale
-    if (supportedLocales.includes(browserLocale)) {
-        locale = browserLocale;
-    } else {
-        browserLocale = browserLocale.split('-')[0];
-        if (supportedLocales.includes(browserLocale)) {
-            locale = browserLocale;
-        }
-    }
+    // School portal: always start in Japanese regardless of the device language
+    // (school Chromebooks/iPads may be set to English). `?locale=` still overrides it,
+    // e.g. `?locale=ja-Hira` for the hiragana version used by younger grades.
+    const locale = 'ja';
 
     const queryParams = queryString.parse(location.search);
     // Flatten potential arrays and remove falsy values
@@ -32,9 +24,11 @@ const detectLocale = supportedLocales => {
         return locale;
     }
 
+    // Supported locale codes are mixed-case (e.g. `ja-Hira`), so compare case-insensitively
     const urlLocale = potentialLocales[0].toLowerCase();
-    if (supportedLocales.includes(urlLocale)) {
-        return urlLocale;
+    const matched = supportedLocales.find(l => l.toLowerCase() === urlLocale);
+    if (matched) {
+        return matched;
     }
 
     return locale;

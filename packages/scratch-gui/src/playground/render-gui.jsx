@@ -8,9 +8,9 @@ import HashParserHOC from '../lib/hash-parser-hoc.jsx';
 import log from '../lib/log.js';
 import {PLATFORM} from '../lib/platform.js';
 
-const onClickLogo = () => {
-    window.location = 'https://scratch.mit.edu';
-};
+// School portal: projects are served next to the editor as `<portal>/p/kadai/<ID>` (sb3 files).
+// Resolved relative to this page so the portal also works when hosted under a sub-path.
+const projectHost = new URL('../p/kadai', window.location.href).href;
 
 const handleTelemetryModalCancel = () => {
     log('User canceled telemetry modal');
@@ -78,11 +78,9 @@ export default appTarget => {
             /> :
             <WrappedGui
                 canEditTitle
-                backpackVisible
-                showComingSoon
                 backpackHost={backpackHost}
                 canSave={false}
-                onClickLogo={onClickLogo}
+                projectHost={projectHost}
             />
     );
 };
