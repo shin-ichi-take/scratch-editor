@@ -25,6 +25,13 @@ const onClickAbout = () => {
     window.open(new URL('../about/', window.location.href).href, '_blank');
 };
 
+// School portal: the portal passes the lesson title as `?title=...` so the project title (and the
+// filename used by "Save to your computer") is the lesson name instead of "Scratch Project".
+const portalProjectTitle = (() => {
+    const title = (new URLSearchParams(window.location.search).get('title') || '').trim();
+    return title ? title.slice(0, 100) : undefined; // eslint-disable-line no-undefined
+})();
+
 const handleTelemetryModalCancel = () => {
     log('User canceled telemetry modal');
 };
@@ -95,6 +102,7 @@ export default appTarget => {
                 canSave={false}
                 logo={portalLogo}
                 projectHost={projectHost}
+                projectTitle={portalProjectTitle}
                 onClickAbout={onClickAbout}
                 onClickLogo={onClickLogo}
             />
